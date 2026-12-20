@@ -1,5 +1,5 @@
 *{box-sizing:border-box}
-:root{color-scheme:dark;--red:#fa2348;--hair:#ffffff19;--dim:#acabb3;--panel:#131316;font:16px -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Arial,sans-serif;background:#08080a;color:#f7f7fa;scroll-behavior:smooth;scroll-padding-top:66px}
+:root{color-scheme:dark;--red:#fa2348;--hair:#ffffff19;--dim:#acabb3;--panel:#131316;font:16px -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Arial,sans-serif;background:#000;color:#f7f7fa;scroll-behavior:smooth;scroll-padding-top:66px}
 body,h1,h2,h3,p{margin:0}
 a,button,input,select,textarea{font:inherit;color:inherit;text-decoration:none}
 button,a,select,summary{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .22s,color .22s,transform .24s,box-shadow .22s,border-color .22s}
@@ -31,7 +31,10 @@ nav a:after{content:'';position:absolute;bottom:0;width:4px;height:4px;backgroun
 .request svg{width:16px;height:16px}
 .request:hover{background:white;box-shadow:0 0 25px #ffffff30;transform:translateY(-2px)}
 #announcement{text-align:center;background:#1d171a;font-size:13px;padding:11px;color:#ffe6ec}
-.hero{overflow:hidden;background:radial-gradient(ellipse 42% 70% at 76% 58%,#720c2060,transparent),linear-gradient(110deg,#050507 32%,#0d060a 78%,#060508);border-bottom:1px solid var(--hair);isolation:isolate}
+.hero{overflow:hidden;background:#000;isolation:isolate}
+.light-rays{position:fixed;pointer-events:none;left:0;top:0;height:100%;mask-image:linear-gradient(90deg,#000 0%,#000 44%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 44%,transparent)}
+.light-rays.right{left:auto;right:0;transform:rotate(180deg)}
+@media(prefers-reduced-motion:reduce){.light-rays{display:none}}
 .stage{display:grid;grid-template-columns:1fr 1fr;align-items:center;position:relative}
 .pitch{padding:clamp(45px,4.55vw,68px) 0;position:relative;z-index:1;pointer-events:none}
 .pitch a{pointer-events:auto}
@@ -48,13 +51,18 @@ h1 em{font-style:normal;color:var(--red);background:linear-gradient(105deg,#ff72
 .pitch>*{animation:enter .75s cubic-bezier(.18,.74,.23,1) backwards}
 .pitch h1{animation-delay:.07s}.pitch p{animation-delay:.14s}.actions{animation-delay:.2s}
 @keyframes enter{from{opacity:0;transform:translateY(20px)}}
-#scene{position:absolute;width:50%;height:100%;right:0;top:0;cursor:grab;touch-action:pan-y;user-select:none;display:grid;place-items:center;animation:enter 1s}
+#scene{position:absolute;width:50%;height:100%;right:0;top:0;cursor:grab;touch-action:pan-y;user-select:none;display:grid;place-items:center;animation:scene-in 1s}
+@keyframes scene-in{from{opacity:0}}
+#plugins,footer{position:relative;z-index:1}
 #scene.held{cursor:grabbing}
 #scene:before,.floor{content:'';position:absolute;pointer-events:none}
 #scene:before{width:145%;height:130%;background:radial-gradient(ellipse 46% 45% at 50% 60%,#ee072d30,transparent 85%)}
 .floor{top:calc(50% + 22%);width:122%;height:60%;transform:perspective(460px) rotateX(67deg);background:radial-gradient(#010002 10%,#0b0003cb 31%,#ff0c3545 44%,transparent 72%);filter:blur(26px)}
 .space,.stack,.plate,.slice,.stamp{transform-style:preserve-3d;position:absolute;inset:0;pointer-events:none}
-.space{perspective:1300px;display:grid;place-items:center}
+.space{display:grid;place-items:center}
+#scene .space,#burst{transform:scale(.9)}
+/* Orthographic rotation keeps the projected center fixed through every turn. */
+@media(prefers-reduced-motion:reduce){.space{perspective:1300px}}
 .stack{margin:auto;width:55%;aspect-ratio:1;will-change:transform}
 .slice{border-radius:22%;background:linear-gradient(124deg,#040405,#3e272c 14%,#101013 20%,#171214 34%,#62404a 49%,#121015 54%,#060407 75%,#70474f 90%,#0b0608)}
 .edge{background:linear-gradient(126deg,#353337,#fff 18%,#505056 33%,#dfb9c2 51%,#141115 68%,#ab4653 90%,#302426)}
@@ -68,7 +76,12 @@ h1 em{font-style:normal;color:var(--red);background:linear-gradient(105deg,#ff72
 #burst{position:absolute;width:165%;height:128%;top:-14%;left:-32.5%;pointer-events:none}
 .top .face:after{background:radial-gradient(circle at var(--light-x,12%) var(--light-y,14%),#ffe0e519,transparent 49%),linear-gradient(125deg,#ffffff0d,transparent 42%,#ffffff08 44%,transparent 60%)}
 #scene:before{transition:opacity .3s,transform .4s}
-#scene:hover:before{background:radial-gradient(ellipse 46% 45% at var(--light-x,50%) var(--light-y,60%),#ff153b44,transparent 85%)}
+#scene:hover:before{
+  background:radial-gradient(ellipse 46% 45% at var(--light-x,50%) var(--light-y,60%),#ff153b44,transparent 85%);
+  --glow-fade:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);
+  -webkit-mask-image:var(--glow-fade);
+  mask-image:var(--glow-fade);
+}
 #scene:hover .core .face{box-shadow:0 0 30px 8px #ff0026,0 0 85px 22px #ff00257a,inset 0 0 5px #fff}
 #scene .core .face{transition:box-shadow .42s}
 .core .slice{background:linear-gradient(117deg,#7d0117,#ff8291 8%,#ff002b 26%,#ffeff4 51%,#ff0034 66%,#ff0023 85%,#ff9298)}
@@ -115,7 +128,7 @@ summary svg{margin-left:auto;transition:transform .2s;color:var(--dim)}
 details:not([open]) summary svg{transform:rotate(-90deg)}
 summary:hover{color:#ff697f}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
-.tile{background:linear-gradient(124deg,#18181c,#111114);border:1px solid var(--hair);border-radius:20px;padding:21px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:20px;transition:transform .28s,border-color .3s,background .3s}
+.tile{background:linear-gradient(124deg,#1d1d22bf,#141417bf);border:1px solid var(--hair);border-radius:20px;padding:21px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:20px;transition:transform .28s,border-color .3s,background .3s}
 .visible .tile{animation:revealRow .36s var(--delay) backwards}
 @keyframes revealRow{from{opacity:.64;transform:translateY(10px)}}
 .tile:hover,.tile:focus-within{transform:translateY(-3px);border-color:#fb537790;background-color:#211a20;box-shadow:0 8px 32px #0005}
@@ -130,7 +143,7 @@ summary:hover{color:#ff697f}
 .app-icon,h3,.downloads svg{transition:transform .3s,color .24s}
 #plugins h2:focus{outline:none}
 .list .tile:hover,.list .tile:focus-within{transform:translateY(-1px) scale(1.005)}
-.list .tile{background:linear-gradient(110deg,#18181c,#111114);min-height:72px}
+.list .tile{background:linear-gradient(110deg,#1d1d22bf,#141417bf);min-height:72px}
 .list .tile p{flex:1;min-width:0;font-size:13px}
 .list .tile .downloads{margin-left:auto}
 .list .tile .downloads>*{gap:11px}
