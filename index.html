@@ -7,50 +7,102 @@
 <link rel="icon" type="image/png" href="/assets/velostaff-favicon.png"><link rel="apple-touch-icon" href="/assets/velostaff-favicon.png">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Velo Staff"><meta property="og:title" content="Velo Staff — Creator Plugins & Tools"><meta property="og:description" content="Free creator plugins, effects, extensions and tools for Windows and macOS."><meta property="og:url" content="https://velostaff.in/">
 <meta name="twitter:card" content="summary"><meta name="twitter:title" content="Velo Staff — Creator Plugins & Tools"><meta name="twitter:description" content="Free creator plugins, effects, extensions and tools for Windows and macOS.">
-<title>Velostaff — Creator Tools</title>
+<title>Velo Staff — Creator Tools</title>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Velo Staff","alternateName":"Velostaff","url":"https://velostaff.in/","description":"Free creator plugins, effects, extensions and tools for Windows and macOS."}</script>
-<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/velostaff.css"><link rel="stylesheet" href="assets/motion-overlay.css"><link rel="stylesheet" href="assets/filter-layout.css"><link rel="stylesheet" href="assets/lens-blur.css"><link rel="stylesheet" href="assets/empty-state-off.css"><link rel="stylesheet" href="assets/headline-dot.css"><link rel="stylesheet" href="assets/plugins-heading.css"><link rel="stylesheet" href="assets/request-form.css"><link rel="stylesheet" href="assets/emergency-public.css"><link rel="stylesheet" href="assets/emergency-normal-site.css"><link rel="stylesheet" href="assets/emergency-banner-off.css"><link rel="stylesheet" href="assets/public-categories.css"><link rel="stylesheet" href="assets/footer-brand-style.css"><link rel="stylesheet" href="assets/public-categories-refined.css">
-<link rel="stylesheet" href="assets/layout-spacing.css"><link rel="stylesheet" href="assets/typography-refinement.css">
-<script src="catalog.js"></script>
-<script defer src="assets/site.js"></script><script defer src="assets/public-categories.js"></script>
-<script defer src="assets/fallback.js"></script>
-<script defer src="assets/scene.js"></script>
-</head><body>
-<div id="emergencyNotice">VELO STAFF / EMERGENCY MODE — LIMITED PLUGIN ACCESS</div><div class="noise-free-vignette" aria-hidden="true"></div>
-<canvas id="birds" aria-hidden="true"></canvas>
-<canvas id="sculpture" aria-hidden="true"></canvas>
-<div class="cursor-core" id="cursorCore" aria-hidden="true"></div><div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
-<div class="progress-bar" id="progressBar"></div>
-<header class="site-header">
- <a class="wordmark" href="#home" aria-label="Velostaff home"><span class="logo-symbol"><span>VS</span></span><span class="logo-label"><span id="brandName">VELOSTAFF</span><small>CREATOR TOOLS</small></span></a>
- <nav aria-label="Primary"><a href="#home" class="nav-active">HOME <span>01</span></a><a href="#plugins">PLUGINS <span>02</span></a></nav>
- <a id="discordLink" class="discord-link" href="https://discord.gg/Yx5VaqPtFq" target="_blank" rel="noopener noreferrer">DISCORD ↗</a>
- <div class="header-status"><span class="pulse"></span> <span id="announcementLabel">FREE ACCESS</span> <span class="header-dot">/</span> 2026</div>
- <a href="#plugins" class="header-mobile">EXPLORE <span>↗</span></a>
-</header>
+<link rel="stylesheet" href="assets/store.css">
+<script defer src="catalog.js"></script>
+<script defer src="assets/library.js"></script>
+<script defer src="assets/stack.js"></script>
+<script defer src="assets/store.js"></script>
+</head>
+<body id="home">
+<dialog id="devicePicker" aria-labelledby="deviceTitle" closedby="none">
+  <h2 id="deviceTitle" tabindex="-1" autofocus>WHICH device do you<br> need plugins for?</h2>
+  <div class="device-options">
+    <button type="button" class="shine" data-device="windows"><i data-icon="windows"></i>Windows</button>
+    <button type="button" class="shine" data-device="mac"><i data-icon="mac"></i>Mac</button>
+  </div>
+</dialog>
+<header><div class="wrap bar">
+  <a href="#home" class="brand"><span class="mark"></span><span id="brandName">Velo Staff</span></a>
+  <nav aria-label="Main"><a href="#home" aria-current="location" aria-controls="home-panel" aria-expanded="false">Home</a><a href="#plugins" aria-controls="plugin-panel" aria-expanded="false">Plugins <i data-icon="expand"></i></a><a id="discordLink" href="https://discord.gg/Yx5VaqPtFq" target="_blank" rel="noopener noreferrer">Discord <i data-icon="out"></i></a></nav>
+  <button class="request" aria-label="Request a plugin" data-request><i data-icon="plus"></i><span>Request a plugin</span></button>
+</div>
+<div class="menu-layer" hidden>
+  <section class="flyout home-panel" aria-label="Home preview" id="home-panel" hidden>
+    <div class="wrap home-links">
+      <a href="#home" class="home-feature shine"><span class="mark"></span><span><strong>Velo Staff</strong><small>Free tools for creators</small></span><i data-icon="arrow"></i></a>
+      <div class="links"><h2>Explore</h2><button data-browse="all">All plugins <i data-icon="arrow"></i></button><button data-request>Request a plugin <i data-icon="plus"></i></button></div>
+      <div class="links"><h2>Recently updated</h2><div id="recent"></div></div>
+    </div>
+  </section>
+  <section class="flyout chooser" aria-labelledby="finder-title" id="plugin-panel" hidden>
+    <div class="wrap chooser-inner">
+      <form id="finder" role="search">
+        <h2 id="finder-title">Which plugin do you want?</h2>
+        <label class="search"><i data-icon="search"></i><input id="finderInput" type="search" placeholder="Try Deep Glow or Sapphire" aria-label="Plugin name or platform" autocomplete="off"><button type="submit" aria-label="Find plugins"><i data-icon="arrow"></i></button></label>
+        <button class="all-link" type="button" data-browse="all">Browse all plugins <i data-icon="arrow"></i></button>
+      </form>
+      <div class="choices" role="group" aria-label="Choose your platform">
+        <button class="shine" data-browse="windows"><i data-icon="windows"></i><span>Windows<small data-count="windows"></small></span><i data-icon="arrow"></i></button>
+        <button class="shine" data-browse="mac"><i data-icon="mac"></i><span>macOS<small data-count="mac"></small></span><i data-icon="arrow"></i></button>
+      </div>
+    </div>
+  </section>
+</div>
+<b id="progress"></b></header>
+<div class="scrim" aria-hidden="true"></div>
+<div id="announcement" hidden></div>
 <main>
- <section id="home" class="hero cinematic">
-   <div class="hero-ambient"></div>
-   <div class="hero-copy">
-    <div class="eyebrow"><i></i> CREATOR TOOLS, CLEARLY ORGANISED</div>
-    <h1>YOUR<br><span>NEXT</span><br><em>PLUGIN<span class="period">.</span></em></h1>
-    <p id="heroSubtitle">Useful plugins, effects and extensions for creators — clearly organised for Windows and macOS.</p>
-    <div class="hero-actions"><a class="cta" href="#plugins"><span>EXPLORE PLUGINS</span><span class="cta-arrow">↗</span></a><span class="hero-action-note">WINDOWS + MACOS<br>100% FREE. NO CATCH.</span></div>
-   </div>
-   <div class="hero-3d-caption"><span class="caption-line"></span><span>VELOSTAFF / 001<br>CREATOR LIBRARY<br>WINDOWS + MACOS</span></div>
-   <div class="hero-bottom"><span><b>01</b> / VELOSTAFF</span><div class="scroll-note"><span>SCROLL TO EXPLORE</span><div class="scroll-line"><i></i></div></div><span class="hero-count">FREE CREATOR TOOLS</span></div>
- </section>
- <section id="plugins" class="vault">
-  <div class="vault-top"><div><div class="eyebrow"><i></i> PUBLIC RELEASES <span>[ 003 — 003 ]</span></div><h2 class="plugins-heading">PLUGINS<span>.</span></h2><p>Find your next unfair advantage. Downloads are free, always.</p></div><div class="vault-index"><span>INDEX OF RELEASES</span><strong id="totalPlugins">00</strong><span>LIVE TOOLS</span></div></div>
-  <div class="vault-toolbar"><div class="os-filters" role="group" aria-label="Filter by operating system"><button type="button" data-platform="all" class="active">ALL SYSTEMS <small>↗</small></button><button type="button" data-platform="windows">WINDOWS <small>↗</small></button><button type="button" data-platform="mac">MACOS <small>↗</small></button></div><label class="search-box"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10.7" cy="10.7" r="6.2"/><path d="m15.4 15.4 5 5"/></svg><input id="searchInput" type="search" placeholder="SEARCH THE VAULT" autocomplete="off" aria-label="Search plugins"><kbd>⌕</kbd></label></div>
-  <div id="categoryFilters" class="categories"></div>
-  <div class="catalog-header"><span>NAME / DESCRIPTION</span><span>PLATFORM / ACCESS</span></div>
-  <div id="pluginGrid" class="plugin-grid"></div>
-  <div id="emptyState" class="empty-vault"><div class="empty-art"><div class="empty-orbit"><span>KV</span></div></div><div><div class="small-red">/ CURATED COLLECTION</div><h3>THE NEXT RELEASE<br>IS <em>COMING.</em></h3><p>New tools are being prepared for the vault. Check back for free Windows and macOS releases.</p></div><span class="empty-number">000 / ENTRY</span></div>
-  <div class="vault-bottom"><span><i class="mini-pulse"></i> INDEPENDENTLY CRAFTED / FREE TO DOWNLOAD</span><a href="#home">BACK TO TOP ↗</a></div>
- </section>
+<section class="hero">
+ <div class="wrap stage">
+  <div class="pitch">
+   <div class="eyebrow"><span class="pulse"></span> Free for creators</div>
+   <h1>Your plugin<br><em>library.</em></h1>
+   <p id="heroSubtitle">Plugins, effects and tools for Windows and macOS. Find your next creative tool for free.</p>
+   <div class="actions"><a class="cta" href="#plugins">Explore plugins <i data-icon="down"></i></a><a id="community" href="https://discord.gg/Yx5VaqPtFq" target="_blank" rel="noopener noreferrer"><i data-icon="discord"></i> Join Discord</a></div>
+  </div>
+  <div id="scene">
+   <div class="floor"></div>
+   <canvas id="burst" aria-hidden="true"></canvas>
+   <div class="space" aria-hidden="true"><div class="stack" id="stack"></div></div>
+   <button id="rotate" aria-label="Rotate the 3D stack" title="Rotate the 3D stack"><i data-icon="refresh"></i></button>
+  </div>
+ </div>
+</section>
+<section id="plugins" class="wrap">
+  <div class="section-head"><div><h2>Plugins<span id="totalPlugins"></span></h2></div>
+   <div class="segments" aria-label="Operating system" role="group"><button data-platform="all">All</button><button data-platform="windows"><i data-icon="windows"></i>Windows</button><button data-platform="mac"><i data-icon="mac"></i>macOS</button></div>
+  </div>
+  <div class="toolbar"><label class="search"><i data-icon="search"></i><input id="searchInput" type="search" autocomplete="off" placeholder="Search plugins, publishers or versions" aria-label="Search plugins"><kbd>/</kbd></label>
+   <label class="folders"><i data-icon="folder"></i><select id="folder" aria-label="Filter by folder"><option>All categories</option></select><i data-icon="expand"></i></label>
+   <div class="view"><button data-view="grid" aria-pressed="false" aria-label="Grid view"><i data-icon="overview"></i></button><button data-view="list" aria-pressed="true" aria-label="List view"><i data-icon="list"></i></button></div>
+  </div>
+  <div id="querySummary" role="status"></div>
+  <div id="pluginGrid" class="list" aria-busy="true"><div class="loading">Loading plugins…</div></div>
+  <div class="suggest"><span>Can’t find a plugin?</span> <button data-request>Request it <i data-icon="arrow"></i></button></div>
+</section>
 </main>
-<footer><div class="footer-bottom"><span>© <span id="year"></span> VELOSTAFF. ALL RIGHTS RESERVED.</span><span>BUILT FOR CREATORS.</span><a href="#home">BACK TO TOP ↑</a></div></footer>
-<aside class="feedback-widget" aria-label="Request a plugin"><button id="feedbackToggle" type="button">REQUEST A PLUGIN <span>+</span></button><form id="feedbackForm" class="feedback-form hidden"><strong>REQUEST A PLUGIN</strong><p>Tell Velo Staff what you need. We will match your request when it becomes available.</p><label>PLUGIN NAME <input id="feedbackPlugin" maxlength="100" required placeholder="e.g. Deep Glow"></label><label>PLATFORM <select id="feedbackPlatform" required><option value="windows">Windows</option><option value="mac">macOS</option></select></label><label>EMAIL ADDRESS <input id="feedbackEmail" maxlength="180" type="email" placeholder="For availability updates"></label><label>YOUR NAME <input id="feedbackName" maxlength="60" placeholder="Optional"></label><label>MESSAGE <textarea id="feedbackMessage" maxlength="1200" placeholder="Optional notes"></textarea></label><label class="request-check"><input id="feedbackNotify" type="checkbox"> Notify me by email when available</label><button type="submit">SEND REQUEST ↗</button></form></aside>
-<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<footer class="wrap"><a class="brand" href="#home"><span class="mark"></span><span id="footerBrand">Velo Staff</span></a><span>© <span id="year"></span> All rights reserved.</span><a href="#home">Back to top <i data-icon="up"></i></a></footer>
+<dialog id="request" aria-labelledby="requestTitle">
+  <button class="close" aria-label="Close" data-close><i data-icon="close"></i></button>
+  <form id="feedbackForm" class="feedback-form">
+    <div>
+      <h2 id="requestTitle">Request a plugin</h2>
+      <p>Tell us what you’d like to see in the library.</p>
+    </div>
+    <div class="request-plugin">
+      <label>Plugin name <input id="feedbackPlugin" maxlength="100" required placeholder="e.g. Deep Glow"></label>
+      <label>Platform <select id="feedbackPlatform" required><option value="windows">Windows</option><option value="mac">macOS</option></select></label>
+    </div>
+    <label>Email address <input id="feedbackEmail" maxlength="180" type="email" placeholder="For availability updates"></label>
+    <label>Your name <input id="feedbackName" maxlength="60" placeholder="Optional"></label>
+    <label>Message <textarea id="feedbackMessage" maxlength="1200" placeholder="Optional notes"></textarea></label>
+    <label class="request-check"><input id="feedbackNotify" type="checkbox"> Notify me by email when available</label>
+    <button type="submit" class="cta">Send request <i data-icon="arrow"></i></button>
+    <div role="status" id="requestResult"></div>
+  </form>
+</dialog>
+<dialog id="choices" aria-labelledby="linkTitle"><button class="close" aria-label="Close" data-close><i data-icon="close"></i></button><div id="links"></div></dialog>
+<div id="toast" role="status"></div>
 </body></html>
